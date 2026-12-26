@@ -1,207 +1,160 @@
-<div align="center">
+# Student Management System API
 
-# 🎓 Student Management System API
+A REST API for managing students, courses and course enrollments, built with Django and Django REST Framework.
 
-### 🚀 A Professional REST API built with Django REST Framework
+## Features
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=00F5FF&center=true&vCenter=true&width=600&lines=Student+Management+System;Built+with+Django+REST+Framework;JWT+Authentication;RESTful+API;Backend+Development" />
+- CRUD endpoints for students, courses and enrollments.
+- JWT access and refresh token endpoints.
+- Authentication required for all three resource APIs.
+- Student search, gender filtering and ordering.
+- Page-number pagination (5 records per page).
+- Serializer validation for student phone numbers, course credits and duplicate enrollments.
+- OpenAPI schema and Swagger UI.
+- Django admin integration.
 
----
+> This project currently implements authenticated access, not a multi-role authorization system. Role-specific permissions (for example, admin, faculty and student roles) are a future improvement.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python)
-![Django](https://img.shields.io/badge/Django-5.2-darkgreen?style=for-the-badge&logo=django)
-![Django REST Framework](https://img.shields.io/badge/DRF-REST_API-red?style=for-the-badge)
-![SQLite](https://img.shields.io/badge/SQLite-Database-blue?style=for-the-badge&logo=sqlite)
-![JWT](https://img.shields.io/badge/JWT-Authentication-orange?style=for-the-badge)
-![Swagger](https://img.shields.io/badge/Swagger-API_Docs-green?style=for-the-badge&logo=swagger)
-![Git](https://img.shields.io/badge/Git-Version_Control-orange?style=for-the-badge&logo=git)
-![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)
-![VS Code](https://img.shields.io/badge/VS_Code-Editor-blue?style=for-the-badge&logo=visualstudiocode)
+## Technology
 
-</div>
+| Component | Technology |
+|---|---|
+| Language | Python 3.11+ |
+| Web framework | Django 5.2 |
+| REST API | Django REST Framework |
+| Authentication | Simple JWT |
+| Filtering | django-filter |
+| API documentation | drf-spectacular |
+| Database | SQLite (development/demo) |
+| Static files | WhiteNoise |
+| Deployment | Render + Gunicorn |
 
----
+## API endpoints
 
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET, POST | `/api/students/` | List and create students | JWT |
+| GET, PUT, PATCH, DELETE | `/api/students/{id}/` | Retrieve and modify a student | JWT |
+| GET, POST | `/api/courses/` | List and create courses | JWT |
+| GET, PUT, PATCH, DELETE | `/api/courses/{id}/` | Retrieve and modify a course | JWT |
+| GET, POST | `/api/enrollments/` | List and create enrollments | JWT |
+| GET, PUT, PATCH, DELETE | `/api/enrollments/{id}/` | Retrieve and modify an enrollment | JWT |
+| POST | `/api/token/` | Obtain JWT access and refresh tokens | Public |
+| POST | `/api/token/refresh/` | Refresh an access token | Public |
+| GET | `/api/schema/` | OpenAPI schema | Public |
+| GET | `/api/docs/` | Swagger UI | Public |
 
+The three ModelViewSet resources provide the standard CRUD operations. Search and gender filtering are currently configured on the student resource.
 
+## Authentication
 
+Obtain a token:
 
+```http
+POST /api/token/
+Content-Type: application/json
 
-# 📖 About
-
-The **Student Management System API** is a backend project built using **Django REST Framework**.
-
-It provides a secure and scalable REST API for managing:
-
-- 👨‍🎓 Students
-- 📚 Courses
-- 📝 Enrollments
-
-The project demonstrates real-world backend development practices including authentication, validation, filtering, pagination, and API documentation.
-
----
-
-# ✨ Features
-
-✅ Complete CRUD Operations
-
-✅ JWT Authentication
-
-✅ Protected API Endpoints
-
-✅ Search Functionality
-
-✅ Ordering
-
-✅ Pagination
-
-✅ Data Validation
-
-✅ Filtering
-
-✅ Swagger API Documentation
-
-✅ Django Admin Panel
-
-✅ RESTful Architecture
-
----
-
-# 🛠 Tech Stack
-
-| Technology | Usage |
-|------------|-------|
-| Python | Programming Language |
-| Django | Backend Framework |
-| Django REST Framework | REST APIs |
-| SQLite | Database |
-| JWT | Authentication |
-| drf-spectacular | Swagger Documentation |
-| Git & GitHub | Version Control |
-
----
-
-# 📂 Project Structure
-
-```
-Student-Management-System
-│
-├── student_management/
-├── students/
-│   ├── models.py
-│   ├── serializers.py
-│   ├── views.py
-│   ├── urls.py
-│   └── admin.py
-│
-├── db.sqlite3
-├── manage.py
-└── README.md
+{
+  "username": "your-username",
+  "password": "your-password"
+}
 ```
 
----
+Use the returned access token on resource requests:
 
-# 🚀 API Endpoints
+```http
+Authorization: Bearer <access-token>
+```
 
-| Endpoint | Description |
-|----------|-------------|
-| `/api/students/` | Student CRUD |
-| `/api/courses/` | Course CRUD |
-| `/api/enrollments/` | Enrollment CRUD |
-| `/api/token/` | Generate JWT Token |
-| `/api/token/refresh/` | Refresh Token |
-| `/api/docs/` | Swagger Documentation |
+Requests to students, courses and enrollments without a valid access token receive an unauthorized response.
 
----
+## Run locally
 
-# 🔐 Authentication
-
-This project uses **JWT (JSON Web Token)** authentication.
-
-Protected endpoints require an **Access Token** generated after login.
-
----
-
-# 🌐 Live Demo
-
-🔗 https://student-management-system-t892.onrender.com
-
-## API Documentation
-
-🔗 https://student-management-system-t892.onrender.com/api/docs/
-
-
-# 📑 API Features
-
-- 🔍 Search
-- 📄 Pagination
-- 🔃 Ordering
-- 🎯 Filtering
-- ✅ Validation
-- 🔐 Authentication
-- 📚 Swagger Documentation
-
----
-
-# ⚡ Installation
+### 1. Clone and install
 
 ```bash
-git clone https://github.com/your-username/Student-Management-System.git
-
+git clone https://github.com/CoderXash9/Student-Management-System.git
 cd Student-Management-System
 
-python -m venv venv
+python -m venv .venv
+```
 
-venv\Scripts\activate
+Activate the environment:
 
-pip install -r requirements.txt
+**Windows PowerShell**
 
+```powershell
+.venv\\Scripts\\Activate.ps1
+$env:DJANGO_DEBUG = "true"
+```
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+export DJANGO_DEBUG=true
+```
+
+Install dependencies and initialize the database:
+
+```bash
+python -m pip install -r requirements.txt
 python manage.py migrate
-
 python manage.py createsuperuser
-
 python manage.py runserver
 ```
 
----
+The API is available at `http://127.0.0.1:8000/api/`.
 
-# 🌐 API Documentation
+## Automated tests
 
+Run the Django test suite:
+
+```bash
+python manage.py test
 ```
-http://127.0.0.1:8000/api/docs/
-```
 
+The suite covers JWT token setup, unauthenticated access to all resources, authenticated student/course/enrollment creation, student phone validation, duplicate email/course/enrollment protection, and student search/filter behavior.
 
-# 🎯 Future Improvements
+GitHub Actions runs the checks and test suite on pushes and pull requests.
 
-- PostgreSQL Support
-- Docker Integration
-- CI/CD Pipeline
-- Role-Based Authentication
-- Email Verification
-- Password Reset
-- Deployment on Render
+## Deployment configuration
 
----
+Set these environment variables in the hosting provider:
 
-# 👨‍💻 Developer
+| Variable | Example |
+|---|---|
+| `DJANGO_SECRET_KEY` | A new, randomly generated secret |
+| `DJANGO_DEBUG` | `false` |
+| `DJANGO_ALLOWED_HOSTS` | `your-service.onrender.com` |
 
-**Ashwini Purohit**
+Never commit the production secret key. The previous development secret was present in repository source and should be rotated in the hosting environment before deployment of this branch.
 
-Backend Developer • Python Enthusiast • Django Developer
+The application uses SQLite for this demo. For a multi-user production service, migrate to PostgreSQL and configure persistent storage/backups.
 
-GitHub:
-https://github.com/CoderXash9
+## API documentation
 
-LinkedIn:
-(Add your LinkedIn URL)
+- Swagger UI: `/api/docs/`
+- OpenAPI schema: `/api/schema/`
 
----
+## Repository hygiene
 
-<div align="center">
+Local virtual environments, SQLite databases, environment files, collected static files and test artifacts are excluded by `.gitignore`. Existing tracked local files must be removed from Git separately after confirming the database contains no needed data.
 
-### ⭐ If you found this project useful, consider giving it a Star!
+## Future improvements
 
-🚀 Happy Coding 🚀
+- Role-based permissions for administrators, faculty and students.
+- PostgreSQL and persistent production storage.
+- More complete filtering and ordering for course and enrollment resources.
+- Audit logging and object-level permissions.
+- Broader API and serializer test coverage.
+- CI deployment workflow and monitoring.
 
-</div>
+## Author
+
+**Ashwini Purohit**  
+B.Tech - Computer Science & Engineering (AI & Data Science)
+
+- GitHub: https://github.com/CoderXash9
+- LinkedIn: https://linkedin.com/in/ashwinicodes
+

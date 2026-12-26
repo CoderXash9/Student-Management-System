@@ -1,6 +1,6 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import StudentViewset, CourseViewset, EnrollmentViewset
+from .views import StudentViewSet, CourseViewSet, EnrollmentViewSet
 
 router = DefaultRouter()
 

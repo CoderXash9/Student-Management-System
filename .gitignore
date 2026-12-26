@@ -1,0 +1,23 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+env/
+
+# Django and local environment
+db.sqlite3
+*.sqlite3
+.env
+.env.*
+
+# Collected static files and test artifacts
+/staticfiles/
+/.pytest_cache/
+/.coverage
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
